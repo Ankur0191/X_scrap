@@ -97,11 +97,15 @@ export function buildSocialPostRows(records, options) {
   const {
     organizationId,
     profilesByHandle,
-    enabledTicHandles,
     collectionRunId,
     sourceFile,
+    domainId = "tic",
     collectedAt = new Date().toISOString()
   } = options;
+  const enabledHandles = options.enabledHandles || options.enabledTicHandles;
+  if (!enabledHandles || typeof enabledHandles.has !== "function") {
+    throw new Error("Pass enabledHandles (or legacy enabledTicHandles) as a Set.");
+  }
 
   const byKey = new Map();
   const unmatchedProfiles = new Set();
@@ -111,7 +115,7 @@ export function buildSocialPostRows(records, options) {
   for (const input of records) {
     const record = unwrapSource(input);
     const trackedHandle = normalizeHandle(record.trackedCompetitor);
-    if (!trackedHandle || !enabledTicHandles.has(trackedHandle)) {
+    if (!trackedHandle || !enabledHandles.has(trackedHandle)) {
       filteredOut += 1;
       continue;
     }
@@ -141,7 +145,7 @@ export function buildSocialPostRows(records, options) {
 
     const xScrapMetadata = {
       dataset: sourceFile,
-      domainId: "tic",
+      domainId,
       trackedHandle,
       postType,
       isReply: Boolean(record.isReply),
@@ -233,10 +237,13 @@ export function buildEngagementSnapshotRows(snapshots, options) {
   const {
     organizationId,
     profilesByHandle,
-    enabledTicHandles,
     postKeys,
     collectionRunId
   } = options;
+  const enabledHandles = options.enabledHandles || options.enabledTicHandles;
+  if (!enabledHandles || typeof enabledHandles.has !== "function") {
+    throw new Error("Pass enabledHandles (or legacy enabledTicHandles) as a Set.");
+  }
 
   const byKey = new Map();
   let filteredOut = 0;
@@ -247,7 +254,7 @@ export function buildEngagementSnapshotRows(snapshots, options) {
     const externalId = String(snapshot.postId || "").trim();
     const postKey = trackedHandle + ":" + externalId;
 
-    if (!trackedHandle || !enabledTicHandles.has(trackedHandle) || !postKeys.has(postKey)) {
+    if (!trackedHandle || !enabledHandles.has(trackedHandle) || !postKeys.has(postKey)) {
       filteredOut += 1;
       continue;
     }
