@@ -332,7 +332,7 @@ The Aspire Lifestyle pipeline is a separate domain inside the same collector. It
 
 The Aspire tenant already has 15 tracked competitor and market-reference organisations (American Express, Circles, Collinson Group, Innerplace Concierge, John Paul, Knightsbridge Circle, Mastercard, One Concierge, Pure Entertainment Group, Quintessentially Group, Sienna Charles, Ten Technologies Group, The Sincura Group, Velocity Black and Visa). Aspire Lifestyles itself is the workspace focal company, not a competitor.
 
-Only the four handles above are enabled in this X collection registry. The other competitor records remain available to Rivalmap, but their X handles are not guessed or enabled without a reliable account match. Add an account only after checking the first-party company link/profile and confirming it falls within the authorised collection scope. A company appearing in the competitor universe does not by itself establish an X account or permission to collect it.
+Only the four established handles (American Express, Mastercard, Ten and Visa) are enabled for collection. The five additional candidates in the table are stored in the registry and Supabase with monitoring disabled; they must not be scraped until identity/activity is confirmed. Handles for the remaining tracked competitors are not guessed. Add or enable an account only after checking a first-party company link/profile and confirming it falls within the authorised collection scope. A company appearing in the competitor universe does not by itself establish an X account or permission to collect it.
 
 ### Collect and build the rolling 365-day Lifestyle archive
 
