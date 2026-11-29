@@ -117,7 +117,7 @@ do update set
 
 with seed(handle, competitor_slug, profile_url, verification_status, notes, verification_source_url) as (
   values
-    ('Collinson', 'collinson-group', 'https://x.com/Collinson', 'candidate',
+    ('Collinson', 'collinson', 'https://x.com/Collinson', 'candidate',
      'Third-party company profile identifies @Collinson for Collinson Loyalty & Benefits Private Limited; global group identity requires first-party confirmation. Disabled pending verification.',
      'https://www.instafinancials.com/company/collinson-loyalty-benefits-private-limited-U74999MH2004PTC150216'),
     ('OneConcierge', 'one-concierge', 'https://x.com/OneConcierge', 'profile_exists',
@@ -126,10 +126,10 @@ with seed(handle, competitor_slug, profile_url, verification_status, notes, veri
     ('siennacharles', 'sienna-charles', 'https://x.com/siennacharles', 'candidate',
      'Third-party business directory lists twitter.com/siennacharles alongside Sienna Charles; not confirmed from a first-party link.',
      'https://finalscout.com/company/sienna_charles'),
-    ('Q_LDN', 'quintessentially-group', 'https://x.com/Q_LDN', 'inactive',
+    ('Q_LDN', 'quintessentially', 'https://x.com/Q_LDN', 'inactive',
      'Indexed profile identifies Quintessentially and explicitly states the company is no longer active on Twitter; latest visible posts date to 2019.',
      'https://xitter.gq/Q_LDN'),
-    ('sincura', 'the-sincura-group', 'https://x.com/sincura', 'candidate',
+    ('sincura', 'sincura-group', 'https://x.com/sincura', 'candidate',
      'Third-party directory match for @sincura; not confirmed from the current first-party company social links.',
      'https://www.wiza.co/d/the-sincura-group')
 )
