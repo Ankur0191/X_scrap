@@ -111,3 +111,101 @@ do update set
   configuration = coalesce(public.intelligence_sources.configuration, '{}'::jsonb)
     || excluded.configuration,
   updated_at = now();
+
+-- Additional competitor account candidates. These profiles are deliberately
+-- disabled until current first-party identity and activity are confirmed.
+
+with seed(handle, competitor_slug, profile_url, verification_status, notes, verification_source_url) as (
+  values
+    ('Collinson', 'collinson-group', 'https://x.com/Collinson', 'candidate',
+     'Third-party company profile identifies @Collinson for Collinson Loyalty & Benefits Private Limited; global group identity requires first-party confirmation. Disabled pending verification.',
+     'https://www.instafinancials.com/company/collinson-loyalty-benefits-private-limited-U74999MH2004PTC150216'),
+    ('OneConcierge', 'one-concierge', 'https://x.com/OneConcierge', 'profile_exists',
+     'Indexed X profile bio matches One Concierge and oneconcierge.com, but visible historical posts are approximately eight years old. Disabled pending current first-party confirmation.',
+     'https://instalker.org/OneConcierge'),
+    ('siennacharles', 'sienna-charles', 'https://x.com/siennacharles', 'candidate',
+     'Third-party business directory lists twitter.com/siennacharles alongside Sienna Charles; not confirmed from a first-party link.',
+     'https://finalscout.com/company/sienna_charles'),
+    ('Q_LDN', 'quintessentially-group', 'https://x.com/Q_LDN', 'inactive',
+     'Indexed profile identifies Quintessentially and explicitly states the company is no longer active on Twitter; latest visible posts date to 2019.',
+     'https://xitter.gq/Q_LDN'),
+    ('sincura', 'the-sincura-group', 'https://x.com/sincura', 'candidate',
+     'Third-party directory match for @sincura; not confirmed from the current first-party company social links.',
+     'https://www.wiza.co/d/the-sincura-group')
+)
+insert into public.social_profiles (
+  organization_id, competitor_id, platform, handle, profile_url,
+  account_scope, verification_status, is_enabled, metadata, updated_at
+)
+select
+  'a16128cf-ec00-41b6-a3cb-d6c1600ea356'::uuid,
+  c.id,
+  'x',
+  s.handle,
+  s.profile_url,
+  'global_candidate',
+  s.verification_status,
+  false,
+  jsonb_build_object(
+    'source_system','X_scrap',
+    'domain_id','aspire_lifestyle',
+    'competitor_slug',s.competitor_slug,
+    'verification_notes',s.notes,
+    'verification_source_url',s.verification_source_url
+  ),
+  now()
+from seed s
+join public.competitors c
+  on c.organization_id='a16128cf-ec00-41b6-a3cb-d6c1600ea356'::uuid
+ and c.slug=s.competitor_slug
+on conflict (organization_id,platform,handle)
+do update set
+  competitor_id=excluded.competitor_id,
+  profile_url=excluded.profile_url,
+  account_scope=excluded.account_scope,
+  verification_status=excluded.verification_status,
+  is_enabled=false,
+  metadata=coalesce(public.social_profiles.metadata,'{}'::jsonb)||excluded.metadata,
+  updated_at=now();
+
+insert into public.intelligence_sources (
+  organization_id,pillar_id,competitor_id,source_name,source_url,
+  normalized_url,source_type,trust_level,monitoring_enabled,
+  refresh_interval_minutes,configuration
+)
+select
+  p.organization_id,
+  '0c62ff01-e7ae-4518-beb5-f47fc179f304'::uuid,
+  p.competitor_id,
+  'X profile candidate: @'||p.handle,
+  p.profile_url,
+  lower(regexp_replace(p.profile_url,'/+$','')),
+  'social',
+  'low',
+  false,
+  1440,
+  jsonb_build_object(
+    'platform','x',
+    'handle',p.handle,
+    'profile_url',p.profile_url,
+    'verification_status',p.verification_status,
+    'domainId','aspire_lifestyle',
+    'sourceSystem','X_scrap',
+    'collection_enabled',false
+  )
+from public.social_profiles p
+where p.organization_id='a16128cf-ec00-41b6-a3cb-d6c1600ea356'::uuid
+  and p.platform='x'
+  and p.is_enabled=false
+  and p.handle in ('Collinson','OneConcierge','siennacharles','Q_LDN','sincura')
+on conflict (organization_id,normalized_url) where normalized_url is not null
+do update set
+  competitor_id=excluded.competitor_id,
+  pillar_id=excluded.pillar_id,
+  source_name=excluded.source_name,
+  source_url=excluded.source_url,
+  source_type=excluded.source_type,
+  trust_level=excluded.trust_level,
+  monitoring_enabled=false,
+  configuration=coalesce(public.intelligence_sources.configuration,'{}'::jsonb)||excluded.configuration,
+  updated_at=now();
