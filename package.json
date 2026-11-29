@@ -43,7 +43,14 @@
     "collect:threads:tic:6m": "node src/collector/threads.js --domain tic --window-days 184",
     "build:conversations:tic:6m": "node src/intelligence/build-conversation.js --domain tic --window-days 184",
     "sync:supabase:tic": "node scripts/sync-x-to-supabase.mjs --input data/output/conversations-tic-184d.jsonl --snapshots data/output/engagement-snapshots.jsonl",
-    "refresh:tic:latest": "node src/collector/run.js --domain tic && node src/intelligence/build-window.js --domain tic --days 184"
+    "refresh:tic:latest": "node src/collector/run.js --domain tic && node src/intelligence/build-window.js --domain tic --days 184",
+    "collect:lifestyle": "node src/collector/run.js --domain aspire_lifestyle",
+    "backfill:lifestyle:year": "node src/collector/run.js --domain aspire_lifestyle --backfill --window-days 365",
+    "build:lifestyle:window": "node src/intelligence/build-window.js --domain aspire_lifestyle --days 365",
+    "build:thread-queue:lifestyle": "node src/collector/build-thread-queue.js --domain aspire_lifestyle --window-days 365",
+    "collect:threads:lifestyle": "node src/collector/threads.js --domain aspire_lifestyle --window-days 365",
+    "build:conversations:lifestyle": "node src/intelligence/build-conversation.js --domain aspire_lifestyle --window-days 365",
+    "sync:supabase:lifestyle": "node scripts/sync-x-lifestyle-to-supabase.mjs --input data/output/conversations-aspire_lifestyle-365d.jsonl --snapshots data/output/engagement-snapshots.jsonl"
   },
   "dependencies": {
     "playwright": "^1.56.0"
