@@ -221,9 +221,10 @@ async function main() {
   const prepared = buildSocialPostRows(sourceRecords, {
     organizationId,
     profilesByHandle,
-    enabledTicHandles: enabledHandles,
+    enabledHandles,
     collectionRunId: null,
-    sourceFile: path.relative(root, inputPath).split(path.sep).join("/")
+    sourceFile: path.relative(root, inputPath).split(path.sep).join("/"),
+    domainId: DOMAIN_ID
   });
   if (prepared.unmatchedProfiles.length) {
     throw new Error(
@@ -235,13 +236,6 @@ async function main() {
     throw new Error("No Aspire Lifestyle X posts found in the input file. No database writes performed.");
   }
 
-  for (const row of prepared.rows) {
-    row.metadata = row.metadata || {};
-    row.metadata.x_scrap = {
-      ...(row.metadata.x_scrap || {}),
-      domainId: DOMAIN_ID
-    };
-  }
 
   const postKeys = new Set(
     prepared.rows.map((row) => normalizeHandle(row.tracked_handle) + ":" + row.external_id)
@@ -249,7 +243,7 @@ async function main() {
   const snapshots = buildEngagementSnapshotRows(snapshotRecords, {
     organizationId,
     profilesByHandle,
-    enabledTicHandles: enabledHandles,
+    enabledHandles,
     postKeys,
     collectionRunId: null
   });
