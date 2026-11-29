@@ -322,6 +322,101 @@
       "verificationStatus": "official_link_verified",
       "verificationSourceUrl": "https://corporate.visa.com/en/supporting-info/connect-with-us-on-social-media.html",
       "verificationNotes": "Visa's corporate social-media page links to its X presence; the linked profile identifies @Visa and visa.com."
+    },
+    {
+      "username": "Collinson",
+      "displayName": "Collinson Group — X account candidate",
+      "enabled": false,
+      "priority": 3,
+      "profileUrl": "https://x.com/Collinson",
+      "tags": [
+        "travel-benefits",
+        "airport-lounges",
+        "loyalty",
+        "insurance",
+        "premium-travel"
+      ],
+      "domainId": "aspire_lifestyle",
+      "supabaseCompetitorSlug": "collinson-group",
+      "accountScope": "global_candidate",
+      "verificationStatus": "candidate",
+      "verificationSourceUrl": "https://www.instafinancials.com/company/collinson-loyalty-benefits-private-limited-U74999MH2004PTC150216",
+      "verificationNotes": "Third-party company profile identifies @Collinson as an official handle for Collinson Loyalty & Benefits Private Limited; global-group ownership and current account identity still need first-party confirmation. Disabled until verified."
+    },
+    {
+      "username": "OneConcierge",
+      "displayName": "One Concierge — dormant X profile candidate",
+      "enabled": false,
+      "priority": 3,
+      "profileUrl": "https://x.com/OneConcierge",
+      "tags": [
+        "concierge",
+        "lifestyle-management",
+        "vip-experiences",
+        "travel"
+      ],
+      "domainId": "aspire_lifestyle",
+      "supabaseCompetitorSlug": "one-concierge",
+      "accountScope": "global_candidate",
+      "verificationStatus": "profile_exists",
+      "verificationSourceUrl": "https://instalker.org/OneConcierge",
+      "verificationNotes": "Publicly indexed X profile bio identifies One Concierge and links oneconcierge.com, but indexed posts are approximately eight years old. Disabled pending current first-party confirmation and activity review."
+    },
+    {
+      "username": "siennacharles",
+      "displayName": "Sienna Charles — X account candidate",
+      "enabled": false,
+      "priority": 3,
+      "profileUrl": "https://x.com/siennacharles",
+      "tags": [
+        "ultra-luxury-concierge",
+        "travel",
+        "experiences",
+        "private-clients"
+      ],
+      "domainId": "aspire_lifestyle",
+      "supabaseCompetitorSlug": "sienna-charles",
+      "accountScope": "global_candidate",
+      "verificationStatus": "candidate",
+      "verificationSourceUrl": "https://finalscout.com/company/sienna_charles",
+      "verificationNotes": "Third-party business profile lists twitter.com/siennacharles alongside Sienna Charles website. No first-party social link confirmed; disabled until verified."
+    },
+    {
+      "username": "Q_LDN",
+      "displayName": "Quintessentially — inactive X account",
+      "enabled": false,
+      "priority": 3,
+      "profileUrl": "https://x.com/Q_LDN",
+      "tags": [
+        "luxury-lifestyle",
+        "concierge",
+        "travel",
+        "experiences"
+      ],
+      "domainId": "aspire_lifestyle",
+      "supabaseCompetitorSlug": "quintessentially-group",
+      "accountScope": "global",
+      "verificationStatus": "inactive",
+      "verificationSourceUrl": "https://xitter.gq/Q_LDN",
+      "verificationNotes": "Indexed X profile identifies Quintessentially and explicitly says the company is no longer active on Twitter; latest visible posts are from 2019. Kept disabled."
+    },
+    {
+      "username": "sincura",
+      "displayName": "The Sincura Group — X account candidate",
+      "enabled": false,
+      "priority": 3,
+      "profileUrl": "https://x.com/sincura",
+      "tags": [
+        "luxury-concierge",
+        "lifestyle-management",
+        "vip-events"
+      ],
+      "domainId": "aspire_lifestyle",
+      "supabaseCompetitorSlug": "the-sincura-group",
+      "accountScope": "global_candidate",
+      "verificationStatus": "candidate",
+      "verificationSourceUrl": "https://www.wiza.co/d/the-sincura-group",
+      "verificationNotes": "Third-party company-directory match for @sincura; not confirmed through the company's current first-party social links. Disabled pending confirmation."
     }
   ]
 }
