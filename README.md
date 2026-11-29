@@ -324,6 +324,11 @@ The Aspire Lifestyle pipeline is a separate domain inside the same collector. It
 | American Express | `@AmericanExpress` | Official company channel verified |
 | Mastercard | `@Mastercard` | Official global account linked by X Marketing |
 | Visa | `@Visa` | Linked from Visa's corporate social-media page |
+| Collinson Group | `@Collinson` | Candidate; global-group account mapping not confirmed from a first-party source |
+| One Concierge | `@OneConcierge` | Profile match; indexed posting history is stale (last visible posts approximately 2018) |
+| Sienna Charles | `@siennacharles` | Candidate from a third-party business directory; first-party confirmation pending |
+| Quintessentially Group | `@Q_LDN` | Inactive; profile says the company is no longer active on Twitter |
+| The Sincura Group | `@sincura` | Candidate from a third-party company directory; first-party confirmation pending |
 
 The Aspire tenant already has 15 tracked competitor and market-reference organisations (American Express, Circles, Collinson Group, Innerplace Concierge, John Paul, Knightsbridge Circle, Mastercard, One Concierge, Pure Entertainment Group, Quintessentially Group, Sienna Charles, Ten Technologies Group, The Sincura Group, Velocity Black and Visa). Aspire Lifestyles itself is the workspace focal company, not a competitor.
 
