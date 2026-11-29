@@ -20,6 +20,13 @@ test("Aspire Lifestyle X registry is separate from TIC and maps every enabled pr
     assert.ok(account.profileUrl.startsWith("https://x.com/"));
     assert.ok(account.supabaseCompetitorSlug);
   }
+  const disabledCandidates = config.competitors.filter((item) =>
+    item.domainId === "aspire_lifestyle" && !item.enabled
+  );
+  assert.deepEqual(
+    disabledCandidates.map((item) => item.username).sort(),
+    ["Collinson", "OneConcierge", "Q_LDN", "siennacharles", "sincura"].sort()
+  );
   assert.ok(config.competitors.some((item) => item.domainId === "tic" && item.username === "SGS_SA"));
 });
 
