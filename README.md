@@ -312,6 +312,95 @@ Schemas:
 - `docs/INTELLIGENCE_ARCHITECTURE.md`: full data and analysis architecture
 - `nlp-engine/prompts/strategic-analyst-system.md`: evidence-grounded reasoning instructions for the final AI analyst stage
 
+## 10. Aspire Lifestyle X collection and Supabase sync
+
+The Aspire Lifestyle pipeline is a separate domain inside the same collector. It uses `domainId: "aspire_lifestyle"`, its own rolling-window files, its own environment variables, and the `lifestyle_rivalmap` Supabase project. The TIC commands and TIC Supabase target remain unchanged.
+
+### Current X profile registry
+
+| Aspire competitor / market reference | X handle | Registry status |
+|---|---|---|
+| Ten Technologies Group (formerly Ten Lifestyle Group) | `@tenlifestyle` | Existing profile; enabled, re-check company branding during collection |
+| American Express | `@AmericanExpress` | Official company channel verified |
+| Mastercard | `@Mastercard` | Official global account linked by X Marketing |
+| Visa | `@Visa` | Linked from Visa's corporate social-media page |
+
+The Aspire tenant already has 15 tracked competitor and market-reference organisations (American Express, Circles, Collinson Group, Innerplace Concierge, John Paul, Knightsbridge Circle, Mastercard, One Concierge, Pure Entertainment Group, Quintessentially Group, Sienna Charles, Ten Technologies Group, The Sincura Group, Velocity Black and Visa). Aspire Lifestyles itself is the workspace focal company, not a competitor.
+
+Only the four handles above are enabled in this X collection registry. The other competitor records remain available to Rivalmap, but their X handles are not guessed or enabled without a reliable account match. Add an account only after checking the first-party company link/profile and confirming it falls within the authorised collection scope. A company appearing in the competitor universe does not by itself establish an X account or permission to collect it.
+
+### Collect and build the rolling 365-day Lifestyle archive
+
+Authenticate with the existing persistent browser profile first:
+
+```powershell
+npm run auth:check
+```
+
+Collect the latest visible timelines for Lifestyle profiles only:
+
+```powershell
+npm run collect:lifestyle
+```
+
+For a historical rolling-window backfill (resume-safe):
+
+```powershell
+npm run backfill:lifestyle:year
+```
+
+Build the Lifestyle-only 365-day dataset and public-conversation files:
+
+```powershell
+npm run build:lifestyle:window
+npm run build:thread-queue:lifestyle
+npm run collect:threads:lifestyle -- --limit 10
+npm run build:conversations:lifestyle
+```
+
+The domain-specific files include:
+- `posts-aspire_lifestyle-365d.jsonl`
+- `window-manifest-aspire_lifestyle-365d.json`
+- `thread-queue-aspire_lifestyle-365d.jsonl`
+- `conversations-aspire_lifestyle-365d.jsonl`
+- `conversation-manifest-aspire_lifestyle-365d.json`
+
+Raw collection continues to use the existing `data/output/posts.jsonl` archive; the domain/window builders isolate Lifestyle records into the named files above. The shared engagement snapshot archive is joined by tracked handle and post ID.
+
+### Aspire Lifestyle Supabase target
+
+The dedicated importer writes only to:
+- Supabase project ref: `sfdggtcyzqmksgilzyea`
+- Organisation: Aspire (`a16128cf-ec00-41b6-a3cb-d6c1600ea356`)
+- Tables: `social_profiles`, `social_posts`, `social_post_engagement_snapshots`, `social_collection_runs`
+
+The Aspire project has a dedicated tenant-scoped schema. Raw X posts are not written into `pillar_digital_social_intelligence`; that table represents digital-product/social-presence intelligence linked to `intelligence_items`, not a raw-post archive. The account registry is also published as `intelligence_sources` rows with `source_type = 'social'`, and the 15 tracked competitors are linked to the Digital & Social Intelligence pillar.
+
+Create `.env.local` from `.env.example` only if you do not already have one. Set the Lifestyle service-role key locally:
+
+```powershell
+if (!(Test-Path .env.local)) { Copy-Item .env.example .env.local }
+# Edit SUPABASE_LIFESTYLE_SERVICE_ROLE_KEY in .env.local
+```
+
+Never commit `.env.local`, service-role keys, browser cookies or browser profile data. The Lifestyle importer has hard checks for the expected project ref and Aspire organisation ID.
+
+Preview the mapping and row counts without writing:
+
+```powershell
+npm run sync:supabase:lifestyle -- --dry-run
+```
+
+Then upsert the posts and engagement observations:
+
+```powershell
+npm run sync:supabase:lifestyle
+```
+
+The importer resolves handles against `social_profiles` and validates each profile's competitor mapping against the Aspire `competitors` table before any write. It uses the existing deterministic post key, preserves the raw source payload and visible metrics, and records a separate `social_collection_runs` audit row. It cannot cross into the TIC project or another Lifestyle organisation.
+
+**Important:** the GitHub repository does not contain the local `data/output/` JSONL archive (it is git-ignored). The collection/build commands must be run on the machine that holds the authorised X browser session before the Supabase sync has posts to upload. The importer and DB tables are connected, but a GitHub commit alone cannot upload a private local archive.
+
 ## Security, privacy and coverage
 
 - Keep collection and analysis outputs local; `data/output/` is git-ignored.
