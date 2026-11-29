@@ -46,7 +46,12 @@
         "loyalty",
         "customer-experience"
       ],
-      "domainId": "aspire_lifestyle"
+      "domainId": "aspire_lifestyle",
+      "supabaseCompetitorSlug": "ten-technologies-group",
+      "accountScope": "global",
+      "verificationStatus": "profile_exists",
+      "verificationSourceUrl": "https://x.com/tenlifestyle",
+      "verificationNotes": "Existing Lifestyle account used by the project. Kept enabled as the existing Ten Lifestyle Group feed; confirm the profile remains the official Ten Technologies Group account when the next collection run opens it."
     },
     {
       "username": "SGS_SA",
@@ -254,6 +259,69 @@
       "verificationStatus": "candidate",
       "verificationSourceUrl": "https://radar-innovation.dealroom.co/companies/kiwa_1_2",
       "verificationNotes": "Handle appears in a company-data directory, but no first-party Kiwa confirmation was located. Disabled until official ownership is verified."
+    },
+    {
+      "username": "AmericanExpress",
+      "displayName": "American Express",
+      "enabled": true,
+      "priority": 1,
+      "profileUrl": "https://x.com/AmericanExpress",
+      "tags": [
+        "premium-cards",
+        "cardholder-benefits",
+        "travel",
+        "concierge",
+        "rewards",
+        "customer-experience"
+      ],
+      "domainId": "aspire_lifestyle",
+      "supabaseCompetitorSlug": "american-express",
+      "accountScope": "global",
+      "verificationStatus": "official_link_verified",
+      "verificationSourceUrl": "https://s26.q4cdn.com/747928648/files/doc_financials/2023/Q4-2023-Earnings-Press-Release.pdf",
+      "verificationNotes": "American Express investor-relations press release lists X.com/americanexpress as a company social channel; profile bio matches American Express."
+    },
+    {
+      "username": "Mastercard",
+      "displayName": "Mastercard",
+      "enabled": true,
+      "priority": 1,
+      "profileUrl": "https://x.com/Mastercard",
+      "tags": [
+        "payment-network",
+        "premium-card-benefits",
+        "travel",
+        "loyalty",
+        "priceless-experiences",
+        "merchant-partnerships"
+      ],
+      "domainId": "aspire_lifestyle",
+      "supabaseCompetitorSlug": "mastercard",
+      "accountScope": "global",
+      "verificationStatus": "official_link_verified",
+      "verificationSourceUrl": "https://marketing.x.com/en_apac/success-stories/mastercard-creates-rugby-world-cup-live-trophies-by-tapping-into-fans-conversations",
+      "verificationNotes": "X's official Marketing case study links directly to @Mastercard and describes the global account."
+    },
+    {
+      "username": "Visa",
+      "displayName": "Visa",
+      "enabled": true,
+      "priority": 1,
+      "profileUrl": "https://x.com/Visa",
+      "tags": [
+        "payment-network",
+        "premium-card-benefits",
+        "travel",
+        "loyalty",
+        "merchant-offers",
+        "customer-support"
+      ],
+      "domainId": "aspire_lifestyle",
+      "supabaseCompetitorSlug": "visa",
+      "accountScope": "global",
+      "verificationStatus": "official_link_verified",
+      "verificationSourceUrl": "https://corporate.visa.com/en/supporting-info/connect-with-us-on-social-media.html",
+      "verificationNotes": "Visa's corporate social-media page links to its X presence; the linked profile identifies @Visa and visa.com."
     }
   ]
 }
